@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Shortcuts Cheat Sheet</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #dbe3ef;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, #ffffff 0%, #f5f7fb 45%, #eef3f9 100%);
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 18px 40px; }
+    .hero {
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(219,227,239,0.9);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      padding: 20px 20px 16px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 820px; font-size: 0.98rem; }
+    .toolbar { position: sticky; top: 0; z-index: 30; padding: 12px 0 10px; backdrop-filter: blur(10px); }
+    .toolbar-inner {
+      background: rgba(245,247,251,0.84);
+      border: 1px solid rgba(219,227,239,0.85);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .meta-row { display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+    .count { color: var(--muted); font-size: 0.9rem; }
+    .legend { color: var(--muted); font-size: 0.84rem; }
+    .chip-row { display:flex; flex-wrap:wrap; gap:8px; margin-top: 12px; }
+    .chip {
+      text-decoration:none;
+      background: var(--chip-bg, #e2e8f0);
+      color: var(--chip-fg, #334155);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .chip span {
+      background: rgba(255,255,255,0.72);
+      border-radius: 999px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      min-width: 22px;
+      text-align: center;
+    }
+    .sections { display:grid; gap: 14px; margin-top: 14px; }
+    .section {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, var(--section-bg) 0%, rgba(255,255,255,0.9) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .section h2 { margin:0; font-size: 1rem; letter-spacing: 0.02em; color: var(--section-accent); }
+    .section-count { color: var(--section-accent); font-size: 0.78rem; font-weight: 700; }
+    .shortcut-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      padding: 10px;
+    }
+    .shortcut-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--section-accent);
+      border-radius: 14px;
+      padding: 10px 11px;
+      min-height: 88px;
+    }
+    .shortcut-code {
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+      word-break: break-word;
+    }
+    .shortcut-desc { color: var(--muted); font-size: 0.79rem; line-height: 1.32; }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .wrap { padding: 14px 12px 28px; }
+      h1 { font-size: 1.45rem; }
+      .shortcut-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .toolbar { position: static; }
+      .hero, .toolbar-inner, .section { box-shadow: none; }
+      body { background: white; }
+      .wrap { max-width: none; padding: 0.25in; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>AI Shortcuts Cheat Sheet</h1>
+      <p class="subtitle">Color-coded by section for faster scanning. Designed to feel more like a compact cheat sheet than a raw document export.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <input id="search" class="search" type="search" placeholder="Search shortcuts, categories, or descriptions..." aria-label="Search shortcuts">
+        <div class="meta-row">
+          <div id="count" class="count"></div>
+          <div class="legend">Tip: use the colored chips to jump to a section.</div>
+        </div>
+        <nav class="chip-row">
+          <a class="chip" href="#sec-1" style="--chip-bg:#fef3c7;--chip-fg:#92400e;">CORE WRITING &amp; STYLE <span>8</span></a><a class="chip" href="#sec-2" style="--chip-bg:#dbeafe;--chip-fg:#1d4ed8;">EXPLANATION LEVELS <span>9</span></a><a class="chip" href="#sec-3" style="--chip-bg:#dcfce7;--chip-fg:#166534;">FORMATTING &amp; OUTPUT <span>8</span></a><a class="chip" href="#sec-4" style="--chip-bg:#fce7f3;--chip-fg:#be185d;">LEARNING &amp; STUDY <span>9</span></a><a class="chip" href="#sec-5" style="--chip-bg:#ede9fe;--chip-fg:#6d28d9;">BRAINSTORMING &amp; IDEAS <span>9</span></a><a class="chip" href="#sec-6" style="--chip-bg:#fee2e2;--chip-fg:#b91c1c;">ANALYSIS &amp; DECISION MAKING <span>13</span></a><a class="chip" href="#sec-7" style="--chip-bg:#cffafe;--chip-fg:#0f766e;">ADVANCED THINKING SYSTEMS <span>14</span></a><a class="chip" href="#sec-8" style="--chip-bg:#e0f2fe;--chip-fg:#0369a1;">CREATIVE &amp; CONTENT <span>7</span></a><a class="chip" href="#sec-9" style="--chip-bg:#f3e8ff;--chip-fg:#7e22ce;">CODING <span>3</span></a><a class="chip" href="#sec-10" style="--chip-bg:#ffedd5;--chip-fg:#c2410c;">UTILITY &amp; POWER COMMANDS <span>18</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="sections">
+      <section class="section" id="sec-1" style="--section-bg:#fef3c7; --section-accent:#92400e;">
+        <div class="section-head">
+          <h2>CORE WRITING &amp; STYLE</h2>
+          <div class="section-count">8 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="/human rewrites text so it sounds more natural and less robotic. core writing &amp; style">
+            <div class="shortcut-code">/human</div>
+            <div class="shortcut-desc">Rewrites text so it sounds more natural and less robotic.</div>
+        </div>
+<div class="shortcut-card" data-search="/rewrite rephrases the text while keeping the core meaning the same. core writing &amp; style">
+            <div class="shortcut-code">/rewrite</div>
+            <div class="shortcut-desc">Rephrases the text while keeping the core meaning the same.</div>
+        </div>
+<div class="shortcut-card" data-search="/improve upgrades clarity, flow, and overall quality. core writing &amp; style">
+            <div class="shortcut-code">/improve</div>
+            <div class="shortcut-desc">Upgrades clarity, flow, and overall quality.</div>
+        </div>
+<div class="shortcut-card" data-search="/shorten condenses the text into a tighter version. core writing &amp; style">
+            <div class="shortcut-code">/shorten</div>
+            <div class="shortcut-desc">Condenses the text into a tighter version.</div>
+        </div>
+<div class="shortcut-card" data-search="/expand adds detail, depth, and supporting context. core writing &amp; style">
+            <div class="shortcut-code">/expand</div>
+            <div class="shortcut-desc">Adds detail, depth, and supporting context.</div>
+        </div>
+<div class="shortcut-card" data-search="/simplify makes the text easier to understand with plainer language. core writing &amp; style">
+            <div class="shortcut-code">/simplify</div>
+            <div class="shortcut-desc">Makes the text easier to understand with plainer language.</div>
+        </div>
+<div class="shortcut-card" data-search="/formal changes the tone to sound more professional. core writing &amp; style">
+            <div class="shortcut-code">/formal</div>
+            <div class="shortcut-desc">Changes the tone to sound more professional.</div>
+        </div>
+<div class="shortcut-card" data-search="/casual changes the tone to sound more relaxed and conversational. core writing &amp; style">
+            <div class="shortcut-code">/casual</div>
+            <div class="shortcut-desc">Changes the tone to sound more relaxed and conversational.</div>
+        </div></div>
+    </section><section class="section" id="sec-2" style="--section-bg:#dbeafe; --section-accent:#1d4ed8;">
+        <div class="section-head">
+          <h2>EXPLANATION LEVELS</h2>
+          <div class="section-count">9 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="eli5 explains something in very simple terms as if teaching a child. explanation levels">
+            <div class="shortcut-code">ELI5</div>
+            <div class="shortcut-desc">Explains something in very simple terms as if teaching a child.</div>
+        </div>
+<div class="shortcut-card" data-search="el10 explains something simply but with slightly more depth. explanation levels">
+            <div class="shortcut-code">EL10</div>
+            <div class="shortcut-desc">Explains something simply but with slightly more depth.</div>
+        </div>
+<div class="shortcut-card" data-search="el15 explains a topic at a basic teen level with moderate detail. explanation levels">
+            <div class="shortcut-code">EL15</div>
+            <div class="shortcut-desc">Explains a topic at a basic teen level with moderate detail.</div>
+        </div>
+<div class="shortcut-card" data-search="elicollege explains a topic with more rigor and academic depth. explanation levels">
+            <div class="shortcut-code">ELICollege</div>
+            <div class="shortcut-desc">Explains a topic with more rigor and academic depth.</div>
+        </div>
+<div class="shortcut-card" data-search="eliphd explains a topic at a highly advanced and technical level. explanation levels">
+            <div class="shortcut-code">ELIPhD</div>
+            <div class="shortcut-desc">Explains a topic at a highly advanced and technical level.</div>
+        </div>
+<div class="shortcut-card" data-search="/analogies explains a concept using comparisons to familiar things. explanation levels">
+            <div class="shortcut-code">/analogies</div>
+            <div class="shortcut-desc">Explains a concept using comparisons to familiar things.</div>
+        </div>
+<div class="shortcut-card" data-search="/deep pushes for a more detailed and layered explanation. explanation levels">
+            <div class="shortcut-code">/deep</div>
+            <div class="shortcut-desc">Pushes for a more detailed and layered explanation.</div>
+        </div>
+<div class="shortcut-card" data-search="/why focuses on the reason or mechanism behind something. explanation levels">
+            <div class="shortcut-code">/why</div>
+            <div class="shortcut-desc">Focuses on the reason or mechanism behind something.</div>
+        </div>
+<div class="shortcut-card" data-search="/firstprinciples breaks an idea down into its most basic truths. explanation levels">
+            <div class="shortcut-code">/firstprinciples</div>
+            <div class="shortcut-desc">Breaks an idea down into its most basic truths.</div>
+        </div></div>
+    </section><section class="section" id="sec-3" style="--section-bg:#dcfce7; --section-accent:#166534;">
+        <div class="section-head">
+          <h2>FORMATTING &amp; OUTPUT</h2>
+          <div class="section-count">8 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="tldr summarizes the content into the shortest useful version. formatting &amp; output">
+            <div class="shortcut-code">TLDR</div>
+            <div class="shortcut-desc">Summarizes the content into the shortest useful version.</div>
+        </div>
+<div class="shortcut-card" data-search="bullets turns the output into bullet points. formatting &amp; output">
+            <div class="shortcut-code">BULLETS</div>
+            <div class="shortcut-desc">Turns the output into bullet points.</div>
+        </div>
+<div class="shortcut-card" data-search="table formats the output as a table for easier comparison. formatting &amp; output">
+            <div class="shortcut-code">TABLE</div>
+            <div class="shortcut-desc">Formats the output as a table for easier comparison.</div>
+        </div>
+<div class="shortcut-card" data-search="checklist converts the answer into an actionable checklist. formatting &amp; output">
+            <div class="shortcut-code">CHECKLIST</div>
+            <div class="shortcut-desc">Converts the answer into an actionable checklist.</div>
+        </div>
+<div class="shortcut-card" data-search="steps turns the response into a step-by-step process. formatting &amp; output">
+            <div class="shortcut-code">STEPS</div>
+            <div class="shortcut-desc">Turns the response into a step-by-step process.</div>
+        </div>
+<div class="shortcut-card" data-search="/outline organizes the content into a structured outline. formatting &amp; output">
+            <div class="shortcut-code">/outline</div>
+            <div class="shortcut-desc">Organizes the content into a structured outline.</div>
+        </div>
+<div class="shortcut-card" data-search="/summary provides a concise summary of the main points. formatting &amp; output">
+            <div class="shortcut-code">/summary</div>
+            <div class="shortcut-desc">Provides a concise summary of the main points.</div>
+        </div>
+<div class="shortcut-card" data-search="/keypoints pulls out only the most important takeaways. formatting &amp; output">
+            <div class="shortcut-code">/keypoints</div>
+            <div class="shortcut-desc">Pulls out only the most important takeaways.</div>
+        </div></div>
+    </section><section class="section" id="sec-4" style="--section-bg:#fce7f3; --section-accent:#be185d;">
+        <div class="section-head">
+          <h2>LEARNING &amp; STUDY</h2>
+          <div class="section-count">9 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="quizme creates quiz questions based on the material. learning &amp; study">
+            <div class="shortcut-code">QUIZME</div>
+            <div class="shortcut-desc">Creates quiz questions based on the material.</div>
+        </div>
+<div class="shortcut-card" data-search="flashcards turns the material into flashcard-style prompts and answers. learning &amp; study">
+            <div class="shortcut-code">FLASHCARDS</div>
+            <div class="shortcut-desc">Turns the material into flashcard-style prompts and answers.</div>
+        </div>
+<div class="shortcut-card" data-search="testme tests your understanding with questions instead of direct answers. learning &amp; study">
+            <div class="shortcut-code">TESTME</div>
+            <div class="shortcut-desc">Tests your understanding with questions instead of direct answers.</div>
+        </div>
+<div class="shortcut-card" data-search="socratic teaches by asking guided questions to help you think. learning &amp; study">
+            <div class="shortcut-code">SOCRATIC</div>
+            <div class="shortcut-desc">Teaches by asking guided questions to help you think.</div>
+        </div>
+<div class="shortcut-card" data-search="/socratic switches the response into a question-led teaching style. learning &amp; study">
+            <div class="shortcut-code">/socratic</div>
+            <div class="shortcut-desc">Switches the response into a question-led teaching style.</div>
+        </div>
+<div class="shortcut-card" data-search="feynman explains a concept as simply as possible for true understanding. learning &amp; study">
+            <div class="shortcut-code">FEYNMAN</div>
+            <div class="shortcut-desc">Explains a concept as simply as possible for true understanding.</div>
+        </div>
+<div class="shortcut-card" data-search="misconceptions lists common misunderstandings about a topic. learning &amp; study">
+            <div class="shortcut-code">MISCONCEPTIONS</div>
+            <div class="shortcut-desc">Lists common misunderstandings about a topic.</div>
+        </div>
+<div class="shortcut-card" data-search="timeline organizes a topic or history into chronological order. learning &amp; study">
+            <div class="shortcut-code">TIMELINE</div>
+            <div class="shortcut-desc">Organizes a topic or history into chronological order.</div>
+        </div>
+<div class="shortcut-card" data-search="/teachme frames the response as a lesson instead of a normal answer. learning &amp; study">
+            <div class="shortcut-code">/teachme</div>
+            <div class="shortcut-desc">Frames the response as a lesson instead of a normal answer.</div>
+        </div></div>
+    </section><section class="section" id="sec-5" style="--section-bg:#ede9fe; --section-accent:#6d28d9;">
+        <div class="section-head">
+          <h2>BRAINSTORMING &amp; IDEAS</h2>
+          <div class="section-count">9 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="ideas10 generates ten ideas quickly around a topic. brainstorming &amp; ideas">
+            <div class="shortcut-code">IDEAS10</div>
+            <div class="shortcut-desc">Generates ten ideas quickly around a topic.</div>
+        </div>
+<div class="shortcut-card" data-search="alt3 provides three different alternatives or versions. brainstorming &amp; ideas">
+            <div class="shortcut-code">ALT3</div>
+            <div class="shortcut-desc">Provides three different alternatives or versions.</div>
+        </div>
+<div class="shortcut-card" data-search="hooks10 generates ten hook ideas for content or writing. brainstorming &amp; ideas">
+            <div class="shortcut-code">HOOKS10</div>
+            <div class="shortcut-desc">Generates ten hook ideas for content or writing.</div>
+        </div>
+<div class="shortcut-card" data-search="hook10 creates ten short hook options for quick testing. brainstorming &amp; ideas">
+            <div class="shortcut-code">HOOK10</div>
+            <div class="shortcut-desc">Creates ten short hook options for quick testing.</div>
+        </div>
+<div class="shortcut-card" data-search="ideagen produces a wider spread of idea directions. brainstorming &amp; ideas">
+            <div class="shortcut-code">IDEAGEN</div>
+            <div class="shortcut-desc">Produces a wider spread of idea directions.</div>
+        </div>
+<div class="shortcut-card" data-search="scamper improves ideas using the scamper creativity framework. brainstorming &amp; ideas">
+            <div class="shortcut-code">SCAMPER</div>
+            <div class="shortcut-desc">Improves ideas using the SCAMPER creativity framework.</div>
+        </div>
+<div class="shortcut-card" data-search="remix combines two concepts into a new hybrid idea. brainstorming &amp; ideas">
+            <div class="shortcut-code">REMIX</div>
+            <div class="shortcut-desc">Combines two concepts into a new hybrid idea.</div>
+        </div>
+<div class="shortcut-card" data-search="/brainstorm100 pushes for a large batch of ideas instead of a few. brainstorming &amp; ideas">
+            <div class="shortcut-code">/brainstorm100</div>
+            <div class="shortcut-desc">Pushes for a large batch of ideas instead of a few.</div>
+        </div>
+<div class="shortcut-card" data-search="/viralhooks generates hooks designed to grab attention fast. brainstorming &amp; ideas">
+            <div class="shortcut-code">/viralhooks</div>
+            <div class="shortcut-desc">Generates hooks designed to grab attention fast.</div>
+        </div></div>
+    </section><section class="section" id="sec-6" style="--section-bg:#fee2e2; --section-accent:#b91c1c;">
+        <div class="section-head">
+          <h2>ANALYSIS &amp; DECISION MAKING</h2>
+          <div class="section-count">13 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="proscons lists the main advantages and disadvantages. analysis &amp; decision making">
+            <div class="shortcut-code">PROSCONS</div>
+            <div class="shortcut-desc">Lists the main advantages and disadvantages.</div>
+        </div>
+<div class="shortcut-card" data-search="swot analyzes strengths, weaknesses, opportunities, and threats. analysis &amp; decision making">
+            <div class="shortcut-code">SWOT</div>
+            <div class="shortcut-desc">Analyzes strengths, weaknesses, opportunities, and threats.</div>
+        </div>
+<div class="shortcut-card" data-search="compare compares two or more options side by side. analysis &amp; decision making">
+            <div class="shortcut-code">COMPARE</div>
+            <div class="shortcut-desc">Compares two or more options side by side.</div>
+        </div>
+<div class="shortcut-card" data-search="/assumptions identifies the hidden assumptions in a claim or idea. analysis &amp; decision making">
+            <div class="shortcut-code">/assumptions</div>
+            <div class="shortcut-desc">Identifies the hidden assumptions in a claim or idea.</div>
+        </div>
+<div class="shortcut-card" data-search="/counter generates the strongest counterargument to a position. analysis &amp; decision making">
+            <div class="shortcut-code">/counter</div>
+            <div class="shortcut-desc">Generates the strongest counterargument to a position.</div>
+        </div>
+<div class="shortcut-card" data-search="/debate explores both sides of an issue in a balanced way. analysis &amp; decision making">
+            <div class="shortcut-code">/debate</div>
+            <div class="shortcut-desc">Explores both sides of an issue in a balanced way.</div>
+        </div>
+<div class="shortcut-card" data-search="/steelman builds the strongest possible version of an opposing argument. analysis &amp; decision making">
+            <div class="shortcut-code">/steelman</div>
+            <div class="shortcut-desc">Builds the strongest possible version of an opposing argument.</div>
+        </div>
+<div class="shortcut-card" data-search="/devilsadvocate challenges your idea by arguing against it. analysis &amp; decision making">
+            <div class="shortcut-code">/devilsadvocate</div>
+            <div class="shortcut-desc">Challenges your idea by arguing against it.</div>
+        </div>
+<div class="shortcut-card" data-search="riskmap identifies the key risks in a plan or decision. analysis &amp; decision making">
+            <div class="shortcut-code">RISKMAP</div>
+            <div class="shortcut-desc">Identifies the key risks in a plan or decision.</div>
+        </div>
+<div class="shortcut-card" data-search="secondorder looks beyond the first effect to later consequences. analysis &amp; decision making">
+            <div class="shortcut-code">SECONDORDER</div>
+            <div class="shortcut-desc">Looks beyond the first effect to later consequences.</div>
+        </div>
+<div class="shortcut-card" data-search="redteam critiques an idea aggressively to expose weaknesses. analysis &amp; decision making">
+            <div class="shortcut-code">REDTEAM</div>
+            <div class="shortcut-desc">Critiques an idea aggressively to expose weaknesses.</div>
+        </div>
+<div class="shortcut-card" data-search="decide creates a structured decision framework to choose an option. analysis &amp; decision making">
+            <div class="shortcut-code">DECIDE</div>
+            <div class="shortcut-desc">Creates a structured decision framework to choose an option.</div>
+        </div>
+<div class="shortcut-card" data-search="pareto finds the small set of actions likely to drive most results. analysis &amp; decision making">
+            <div class="shortcut-code">PARETO</div>
+            <div class="shortcut-desc">Finds the small set of actions likely to drive most results.</div>
+        </div></div>
+    </section><section class="section" id="sec-7" style="--section-bg:#cffafe; --section-accent:#0f766e;">
+        <div class="section-head">
+          <h2>ADVANCED THINKING SYSTEMS</h2>
+          <div class="section-count">14 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="deltr breaks a problem down, evaluates it, applies limits, transforms it, and rebuilds it. advanced thinking systems">
+            <div class="shortcut-code">DELTR</div>
+            <div class="shortcut-desc">Breaks a problem down, evaluates it, applies limits, transforms it, and rebuilds it.</div>
+        </div>
+<div class="shortcut-card" data-search="ooda analyzes a situation through observe, orient, decide, and act. advanced thinking systems">
+            <div class="shortcut-code">OODA</div>
+            <div class="shortcut-desc">Analyzes a situation through observe, orient, decide, and act.</div>
+        </div>
+<div class="shortcut-card" data-search="killcritic forces a blunt critique focused on flaws and weak points. advanced thinking systems">
+            <div class="shortcut-code">KILLCRITIC</div>
+            <div class="shortcut-desc">Forces a blunt critique focused on flaws and weak points.</div>
+        </div>
+<div class="shortcut-card" data-search="paradox looks for contradictions or tensions inside an idea. advanced thinking systems">
+            <div class="shortcut-code">PARADOX</div>
+            <div class="shortcut-desc">Looks for contradictions or tensions inside an idea.</div>
+        </div>
+<div class="shortcut-card" data-search="lensstack examines a topic through multiple perspectives or lenses. advanced thinking systems">
+            <div class="shortcut-code">LENSSTACK</div>
+            <div class="shortcut-desc">Examines a topic through multiple perspectives or lenses.</div>
+        </div>
+<div class="shortcut-card" data-search="x10think pushes the model to think much more deeply before answering. advanced thinking systems">
+            <div class="shortcut-code">X10THINK</div>
+            <div class="shortcut-desc">Pushes the model to think much more deeply before answering.</div>
+        </div>
+<div class="shortcut-card" data-search="hiddenassumptions surfaces assumptions that are easy to miss. advanced thinking systems">
+            <div class="shortcut-code">HIDDENASSUMPTIONS</div>
+            <div class="shortcut-desc">Surfaces assumptions that are easy to miss.</div>
+        </div>
+<div class="shortcut-card" data-search="fractal explores a topic by zooming in and out across levels. advanced thinking systems">
+            <div class="shortcut-code">FRACTAL</div>
+            <div class="shortcut-desc">Explores a topic by zooming in and out across levels.</div>
+        </div>
+<div class="shortcut-card" data-search="blackswan focuses on rare but high-impact possibilities. advanced thinking systems">
+            <div class="shortcut-code">BLACKSWAN</div>
+            <div class="shortcut-desc">Focuses on rare but high-impact possibilities.</div>
+        </div>
+<div class="shortcut-card" data-search="reverseengineer works backward to infer how something functions. advanced thinking systems">
+            <div class="shortcut-code">REVERSEENGINEER</div>
+            <div class="shortcut-desc">Works backward to infer how something functions.</div>
+        </div>
+<div class="shortcut-card" data-search="signalvsnoise separates the useful information from distractions. advanced thinking systems">
+            <div class="shortcut-code">SIGNALVSNOISE</div>
+            <div class="shortcut-desc">Separates the useful information from distractions.</div>
+        </div>
+<div class="shortcut-card" data-search="hypothesisgen generates multiple explanations or theories for an observation. advanced thinking systems">
+            <div class="shortcut-code">HYPOTHESISGEN</div>
+            <div class="shortcut-desc">Generates multiple explanations or theories for an observation.</div>
+        </div>
+<div class="shortcut-card" data-search="systemmap maps the actors, forces, and relationships inside a system. advanced thinking systems">
+            <div class="shortcut-code">SYSTEMMAP</div>
+            <div class="shortcut-desc">Maps the actors, forces, and relationships inside a system.</div>
+        </div>
+<div class="shortcut-card" data-search="meta examines the framing of the question itself. advanced thinking systems">
+            <div class="shortcut-code">META</div>
+            <div class="shortcut-desc">Examines the framing of the question itself.</div>
+        </div></div>
+    </section><section class="section" id="sec-8" style="--section-bg:#e0f2fe; --section-accent:#0369a1;">
+        <div class="section-head">
+          <h2>CREATIVE &amp; CONTENT</h2>
+          <div class="section-count">7 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="/simulate simulates a scenario, conversation, or role-played situation. creative &amp; content">
+            <div class="shortcut-code">/simulate</div>
+            <div class="shortcut-desc">Simulates a scenario, conversation, or role-played situation.</div>
+        </div>
+<div class="shortcut-card" data-search="/predict projects likely future outcomes based on current information. creative &amp; content">
+            <div class="shortcut-code">/predict</div>
+            <div class="shortcut-desc">Projects likely future outcomes based on current information.</div>
+        </div>
+<div class="shortcut-card" data-search="/futurehistory describes the future as if it were already being remembered. creative &amp; content">
+            <div class="shortcut-code">/futurehistory</div>
+            <div class="shortcut-desc">Describes the future as if it were already being remembered.</div>
+        </div>
+<div class="shortcut-card" data-search="/reverse works backward by describing failure first, then inverting it. creative &amp; content">
+            <div class="shortcut-code">/reverse</div>
+            <div class="shortcut-desc">Works backward by describing failure first, then inverting it.</div>
+        </div>
+<div class="shortcut-card" data-search="script formats the output like a script for video or dialogue. creative &amp; content">
+            <div class="shortcut-code">SCRIPT</div>
+            <div class="shortcut-desc">Formats the output like a script for video or dialogue.</div>
+        </div>
+<div class="shortcut-card" data-search="thread structures the response like a social media thread. creative &amp; content">
+            <div class="shortcut-code">THREAD</div>
+            <div class="shortcut-desc">Structures the response like a social media thread.</div>
+        </div>
+<div class="shortcut-card" data-search="/storymode shifts the answer into a more narrative-driven style. creative &amp; content">
+            <div class="shortcut-code">/storymode</div>
+            <div class="shortcut-desc">Shifts the answer into a more narrative-driven style.</div>
+        </div></div>
+    </section><section class="section" id="sec-9" style="--section-bg:#f3e8ff; --section-accent:#7e22ce;">
+        <div class="section-head">
+          <h2>CODING</h2>
+          <div class="section-count">3 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="debug finds likely bugs or errors in code. coding">
+            <div class="shortcut-code">DEBUG</div>
+            <div class="shortcut-desc">Finds likely bugs or errors in code.</div>
+        </div>
+<div class="shortcut-card" data-search="explaincode explains what the code is doing in plain language. coding">
+            <div class="shortcut-code">EXPLAINCODE</div>
+            <div class="shortcut-desc">Explains what the code is doing in plain language.</div>
+        </div>
+<div class="shortcut-card" data-search="optimize improves code for speed, efficiency, or cleanliness. coding">
+            <div class="shortcut-code">OPTIMIZE</div>
+            <div class="shortcut-desc">Improves code for speed, efficiency, or cleanliness.</div>
+        </div></div>
+    </section><section class="section" id="sec-10" style="--section-bg:#ffedd5; --section-accent:#c2410c;">
+        <div class="section-head">
+          <h2>UTILITY &amp; POWER COMMANDS</h2>
+          <div class="section-count">18 shortcuts</div>
+        </div>
+        <div class="shortcut-grid"><div class="shortcut-card" data-search="/convert converts content from one format into another. utility &amp; power commands">
+            <div class="shortcut-code">/convert</div>
+            <div class="shortcut-desc">Converts content from one format into another.</div>
+        </div>
+<div class="shortcut-card" data-search="/translate translates text into another language. utility &amp; power commands">
+            <div class="shortcut-code">/translate</div>
+            <div class="shortcut-desc">Translates text into another language.</div>
+        </div>
+<div class="shortcut-card" data-search="/tonechange changes the emotional or stylistic tone of the writing. utility &amp; power commands">
+            <div class="shortcut-code">/tonechange</div>
+            <div class="shortcut-desc">Changes the emotional or stylistic tone of the writing.</div>
+        </div>
+<div class="shortcut-card" data-search="/examples adds examples to make the idea easier to grasp. utility &amp; power commands">
+            <div class="shortcut-code">/examples</div>
+            <div class="shortcut-desc">Adds examples to make the idea easier to grasp.</div>
+        </div>
+<div class="shortcut-card" data-search="/usecases lists practical situations where the idea can be applied. utility &amp; power commands">
+            <div class="shortcut-code">/usecases</div>
+            <div class="shortcut-desc">Lists practical situations where the idea can be applied.</div>
+        </div>
+<div class="shortcut-card" data-search="/breakdown splits a complex topic into smaller parts. utility &amp; power commands">
+            <div class="shortcut-code">/breakdown</div>
+            <div class="shortcut-desc">Splits a complex topic into smaller parts.</div>
+        </div>
+<div class="shortcut-card" data-search="/stepbystep forces a sequential process instead of a broad answer. utility &amp; power commands">
+            <div class="shortcut-code">/stepbystep</div>
+            <div class="shortcut-desc">Forces a sequential process instead of a broad answer.</div>
+        </div>
+<div class="shortcut-card" data-search="/insights pulls out notable observations or patterns. utility &amp; power commands">
+            <div class="shortcut-code">/insights</div>
+            <div class="shortcut-desc">Pulls out notable observations or patterns.</div>
+        </div>
+<div class="shortcut-card" data-search="/clarify clears up ambiguity and makes the meaning more precise. utility &amp; power commands">
+            <div class="shortcut-code">/clarify</div>
+            <div class="shortcut-desc">Clears up ambiguity and makes the meaning more precise.</div>
+        </div>
+<div class="shortcut-card" data-search="/expandideas takes a rough idea and develops it further. utility &amp; power commands">
+            <div class="shortcut-code">/expandideas</div>
+            <div class="shortcut-desc">Takes a rough idea and develops it further.</div>
+        </div>
+<div class="shortcut-card" data-search="/compress shrinks content while preserving the main message. utility &amp; power commands">
+            <div class="shortcut-code">/compress</div>
+            <div class="shortcut-desc">Shrinks content while preserving the main message.</div>
+        </div>
+<div class="shortcut-card" data-search="/reframe presents the same idea from a different angle. utility &amp; power commands">
+            <div class="shortcut-code">/reframe</div>
+            <div class="shortcut-desc">Presents the same idea from a different angle.</div>
+        </div>
+<div class="shortcut-card" data-search="/coach frames the answer as guidance from a coach or mentor. utility &amp; power commands">
+            <div class="shortcut-code">/coach</div>
+            <div class="shortcut-desc">Frames the answer as guidance from a coach or mentor.</div>
+        </div>
+<div class="shortcut-card" data-search="/critique reviews the work and points out what needs improvement. utility &amp; power commands">
+            <div class="shortcut-code">/critique</div>
+            <div class="shortcut-desc">Reviews the work and points out what needs improvement.</div>
+        </div>
+<div class="shortcut-card" data-search="/improvehooks refines hooks to make them more compelling. utility &amp; power commands">
+            <div class="shortcut-code">/improvehooks</div>
+            <div class="shortcut-desc">Refines hooks to make them more compelling.</div>
+        </div>
+<div class="shortcut-card" data-search="/systemrewrite rewrites text to feel more structured and systemized. utility &amp; power commands">
+            <div class="shortcut-code">/systemrewrite</div>
+            <div class="shortcut-desc">Rewrites text to feel more structured and systemized.</div>
+        </div>
+<div class="shortcut-card" data-search="/autoprompt generates a better prompt from a rough request. utility &amp; power commands">
+            <div class="shortcut-code">/autoprompt</div>
+            <div class="shortcut-desc">Generates a better prompt from a rough request.</div>
+        </div>
+<div class="shortcut-card" data-search="/godmode pushes for a more assertive and comprehensive response style. utility &amp; power commands">
+            <div class="shortcut-code">/godmode</div>
+            <div class="shortcut-desc">Pushes for a more assertive and comprehensive response style.</div>
+        </div></div>
+    </section>
+    </main>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('.shortcut-card'));
+    const sections = Array.from(document.querySelectorAll('.section'));
+    const count = document.getElementById('count');
+
+    function updateFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const match = !q || card.dataset.search.includes(q);
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount += 1;
+      });
+      sections.forEach(section => {
+        const visibleCards = section.querySelectorAll('.shortcut-card:not(.hidden)').length;
+        section.classList.toggle('hidden', visibleCards === 0);
+      });
+      count.textContent = q ? `${visibleCount} shortcut${visibleCount === 1 ? '' : 's'} found` : `${cards.length} shortcuts total`;
+    }
+    searchInput.addEventListener('input', updateFilter);
+    updateFilter();
+  </script>
+</body>
+</html>
